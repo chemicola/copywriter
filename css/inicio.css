@@ -131,7 +131,7 @@ main { padding-top: var(--nav-h); }
 .cta-btn {
   display: inline-block;
   font-family: var(--fb);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 500;
   color: var(--white);
   background: var(--black);
@@ -216,3 +216,4 @@ main { padding-top: var(--nav-h); }
   text-transform: uppercase;
   margin-bottom: 1.1rem;
 }
+

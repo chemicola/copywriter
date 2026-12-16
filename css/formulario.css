@@ -1,0 +1,93 @@
+/* ─── Formulario paso a paso ───────── */
+.qf-progress { position: fixed; top: var(--nav-h); left: 0; right: 0; height: 3px; background: var(--border); z-index: 90; }
+.qf-progress span { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.45s var(--ease); }
+
+.qf-main { min-height: 100vh; display: flex; align-items: center; padding: calc(var(--nav-h) + 3rem) 2.5rem 5rem; }
+#qf { max-width: 780px; width: 100%; margin: 0 auto; }
+
+.qf-step { display: none; }
+.qf-step.is-active { display: block; animation: qfIn 0.35s var(--ease); }
+@keyframes qfIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.qf-title {
+  font-family: var(--fh); font-weight: 700;
+  font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+.qf-text { font-family: var(--fb); font-size: 1.35rem; line-height: 1.7; color: #222; margin-bottom: 0.6rem; }
+
+.qf-head { margin-bottom: 1.1rem; }
+.qf-label {
+  font-family: var(--fh); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #666;
+}
+
+.qf-q {
+  display: block;
+  font-family: var(--fh); font-weight: 700;
+  font-size: clamp(1.7rem, 3.8vw, 2.4rem); line-height: 1.22; letter-spacing: -0.02em;
+  color: var(--black); margin-bottom: 2rem;
+}
+.qf-hint { font-weight: 500; color: var(--gray); font-size: 0.7em; letter-spacing: 0; }
+
+.qf-input {
+  width: 100%;
+  font-family: var(--fb); font-size: 1.45rem; line-height: 1.5; color: var(--black);
+  background: transparent; border: none; border-bottom: 2px solid #d4d4d4;
+  padding: 0.35em 0; outline: none; resize: none; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.qf-input::placeholder { color: #bdbdbd; }
+.qf-input:focus { border-bottom-color: var(--black); }
+.qf-input.is-error { border-bottom-color: var(--red); }
+
+.qf-note { border-left: 3px solid var(--red); padding: 0.15rem 0 0.15rem 1rem; margin-top: 2rem; }
+.qf-note strong { font-family: var(--fh); font-weight: 700; font-size: 1rem; }
+.qf-note p { font-family: var(--fb); font-size: 1rem; line-height: 1.6; color: #444; margin-top: 0.15rem; }
+
+.qf-controls { margin-top: 1.4rem; }
+.qf-error { min-height: 1.4em; font-family: var(--fb); font-size: 0.95rem; color: var(--red); margin-bottom: 0.9rem; }
+
+.qf-nav { display: flex; align-items: center; gap: 1.2rem; }
+.qf-nav--start { margin-top: 2.2rem; }
+.qf-nav-right { display: flex; align-items: center; gap: 1.2rem; order: -1; }
+.qf-controls .qf-nav { flex-direction: column; align-items: flex-start; gap: 2rem; }
+
+.qf-btn {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--fb); font-size: 1.05rem; font-weight: 500;
+  color: var(--white); background: var(--black); border: none;
+  padding: 0.95em 2.3em; cursor: pointer;
+  transition: background 0.1s, transform 0.1s;
+}
+.qf-btn:hover { background: var(--red); transform: translateY(-1px); }
+.qf-btn:hover .qf-arrow { transform: translateX(3px); }
+.qf-arrow { transition: transform 0.15s; }
+.qf-btn:disabled { opacity: 0.6; cursor: default; transform: none; background: var(--black); }
+
+.qf-tip { font-family: var(--fb); font-size: 0.88rem; color: var(--gray); order: 2; }
+.qf-tip kbd { font-family: var(--fb); font-weight: 500; color: var(--black); }
+
+.qf-back {
+  background: none; border: none; cursor: pointer; padding: 0;
+  font-family: var(--fb); font-size: 0.98rem; color: var(--gray); transition: color 0.15s;
+}
+.qf-back:hover { color: var(--black); }
+
+.qf-link {
+  font-family: var(--fb); font-weight: 500; color: var(--black);
+  text-decoration: underline; text-underline-offset: 3px; transition: color 0.15s;
+}
+.qf-link:hover { color: var(--red); }
+
+.qf-head[hidden], .qf-controls[hidden] { display: none; }
+
+@media (max-width: 680px) {
+  .qf-main { align-items: flex-start; padding: calc(var(--nav-h) + 2.5rem) 1.25rem 3rem; }
+  .qf-text { font-size: 1.08rem; }
+  .qf-q { font-size: 1.45rem; margin-bottom: 1.5rem; }
+  .qf-input { font-size: 1.15rem; }
+  .qf-tip { display: none; }
+  .qf-nav-right { width: 100%; }
+  .qf-btn { flex: 1; justify-content: center; }
+}
