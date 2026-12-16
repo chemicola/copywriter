@@ -236,7 +236,7 @@ main { padding-top: var(--nav-h); }
   .section { padding: 4.5rem 0 3.5rem; }
   .container { padding: 0 1.25rem; }
   .headline { font-size: clamp(1.75rem, 8.5vw, 2.25rem); line-height: 1.12; margin-bottom: 1.8rem; }
-  .headline--largo { font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.18; }
+  .headline--largo { font-size: clamp(1.4rem, 6.7vw, 1.75rem); line-height: 1.16; letter-spacing: -0.03em; }
   .texto { gap: 0.65rem; }
   .texto p { font-size: 1.05rem; line-height: 1.65; }
   .texto-h2,
